@@ -43,7 +43,7 @@ def processCommand(c):
     elif "stop" in c.lower():
         speak("Bye Bye")
         print("Bye Bye")
-        sys.exit()
+        sys.exit() 
 
 
 if __name__ == "__main__":
