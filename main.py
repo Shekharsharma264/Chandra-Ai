@@ -2,6 +2,8 @@ import speech_recognition as sr
 import webbrowser
 import pyttsx3
 import musicLibrary
+import os
+import sys
 from datetime import datetime
 
 recognixer = sr.Recognizer()
@@ -28,12 +30,20 @@ def processCommand(c):
             webbrowser.open(link)
         else:
             speak("Song not found.")
-    elif "time" in c.lower() or "what time" in  c.lower():
-            time=datetime.now().strftime("It is %I:%M %p")
-            speak(time)
-    elif "date" or "today's date" in c.lower():
+    elif "time" in c.lower():
+        time = datetime.now().strftime("It is %I:%M %p")
+        speak(time)
+    elif "date" in c.lower():
         date = datetime.now().strftime("today is %d %B %Y")
         speak(date)
+    elif "open notepad" in c.lower():
+        os.system("start notepad")
+    elif "open calculator" in c.lower():
+        os.system("start calc")
+    elif "stop" in c.lower():
+        speak("Bye Bye")
+        print("Bye Bye")
+        sys.exit()
 
 
 if __name__ == "__main__":
