@@ -2,14 +2,17 @@ import speech_recognition as sr
 import webbrowser
 import pyttsx3
 import musicLibrary
+from datetime import datetime
 
 recognixer = sr.Recognizer()
+
 
 def speak(text):
     engine = pyttsx3.init()
     engine.say(text)
     engine.runAndWait()
     del engine
+
 
 def processCommand(c):
     if "open google" in c.lower():
@@ -19,12 +22,19 @@ def processCommand(c):
     elif "open github" in c.lower():
         webbrowser.open("https://github.com")
     elif c.lower().startswith("play"):
-        song=c.lower().split(" ")[1]
+        song = c.lower().split(" ")[1]
         if song in musicLibrary.music:
-            link=musicLibrary.music[song]
+            link = musicLibrary.music[song]
             webbrowser.open(link)
         else:
             speak("Song not found.")
+    elif "time" in c.lower() or "what time" in  c.lower():
+            time=datetime.now().strftime("It is %I:%M %p")
+            speak(time)
+    elif "date" or "today's date" in c.lower():
+        date = datetime.now().strftime("today is %d %B %Y")
+        speak(date)
+
 
 if __name__ == "__main__":
     speak("Initializing Chandra...")
@@ -44,7 +54,7 @@ if __name__ == "__main__":
                     with sr.Microphone() as source:
                         print("chandra Active...")
                         audio = r.listen(source)
-                        command=r.recognize_google(audio)
+                        command = r.recognize_google(audio)
 
                         processCommand(command)
         except Exception as e:
