@@ -1,7 +1,7 @@
 import speech_recognition as sr
 import webbrowser
 import pyttsx3
-import musicLibrary
+import config
 import os
 import sys
 from datetime import datetime
@@ -17,16 +17,17 @@ def speak(text):
 
 
 def processCommand(c):
-    if "open google" in c.lower():
-        webbrowser.open("https://google.com")
-    elif "open youtube" in c.lower():
-        webbrowser.open("https://youtube.com")
-    elif "open github" in c.lower():
-        webbrowser.open("https://github.com")
+    if c.lower().startswith("site"):
+        site = c.lower().split(" ")[1]
+        if site in config.sites:
+            link = config.sites[site]
+            webbrowser.open(link)
+        else:
+            speak("site not found.")
     elif c.lower().startswith("play"):
         song = c.lower().split(" ")[1]
-        if song in musicLibrary.music:
-            link = musicLibrary.music[song]
+        if song in config.music:
+            link = config.music[song]
             webbrowser.open(link)
         else:
             speak("Song not found.")
@@ -36,14 +37,17 @@ def processCommand(c):
     elif "date" in c.lower():
         date = datetime.now().strftime("today is %d %B %Y")
         speak(date)
-    elif "open notepad" in c.lower():
-        os.system("start notepad")
-    elif "open calculator" in c.lower():
-        os.system("start calc")
+    elif c.lower().startswith("app"):
+        app = c.lower().split(" ")[1]
+        if app in config.apps:
+            link = config.apps[app]
+            os.system("start "+link)
+        else:
+            speak("app not found.")
     elif "stop" in c.lower():
         speak("Bye Bye")
         print("Bye Bye")
-        sys.exit() 
+        sys.exit()
 
 
 if __name__ == "__main__":
