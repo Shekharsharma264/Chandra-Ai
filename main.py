@@ -4,12 +4,12 @@ import pyttsx3
 import musicLibrary
 
 recognixer = sr.Recognizer()
-engine = pyttsx3.init()
-
 
 def speak(text):
+    engine = pyttsx3.init()
     engine.say(text)
     engine.runAndWait()
+    del engine
 
 def processCommand(c):
     if "open google" in c.lower():
@@ -20,8 +20,11 @@ def processCommand(c):
         webbrowser.open("https://github.com")
     elif c.lower().startswith("play"):
         song=c.lower().split(" ")[1]
-        link=musicLibrary.music[song]
-        webbrowser.open(link)
+        if song in musicLibrary.music:
+            link=musicLibrary.music[song]
+            webbrowser.open(link)
+        else:
+            speak("Song not found.")
 
 if __name__ == "__main__":
     speak("Initializing Chandra...")
